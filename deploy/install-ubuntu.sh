@@ -14,11 +14,14 @@ sudo apt-get install -y apache2 mysql-server php libapache2-mod-php php-mysql ph
 echo "=== 2. Habilitando mod_rewrite y mod_headers en Apache ==="
 sudo a2enmod rewrite headers
 
-echo "=== 3. Creando base de datos y usuario en MySQL ==="
+echo "=== 3. Iniciando MySQL y creando base de datos y usuario ==="
+sudo service mysql start || true
 sudo mysql <<EOF
 CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASS}';
+CREATE USER IF NOT EXISTS '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASS}';
 GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'localhost';
+GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';
 FLUSH PRIVILEGES;
 EOF
 
